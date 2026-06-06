@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "dataset_type": "fictional_demo",
+    "disclaimer": "This is a fictional organisation created for portfolio demonstration purposes only. Any resemblance to real organisations is coincidental.",
+    "version": "1.0",
+    "created_for": "ISO 27001 GRC Assessment Tool — demo input dataset"
+  },
+
+  "company_profile": {
+    "name": "NovaBridge Pty Ltd",
+    "tagline": "Cloud HR & Payroll Platform for Australian SMEs",
+    "industry": "saas_tech",
+    "size": "medium",
+    "employees": 85,
+    "founded": 2019,
+    "hq": "Melbourne, VIC, Australia",
+    "description": "NovaBridge is a B2B SaaS company providing HR management and payroll processing software to small and medium enterprises across Australia. The platform handles employee personal information, salary records, tax file numbers (TFN), superannuation details, and performance data for approximately 1,200 client organisations and 45,000 end-user employees.",
+    "revenue_range": "AUD 8–12M ARR",
+    "deployment_model": "Multi-tenant SaaS hosted on AWS (ap-southeast-2)",
+    "tech_stack": ["TypeScript", "React", "Node.js", "PostgreSQL", "AWS (ECS, RDS, S3, CloudFront)", "Supabase Auth"],
+    "certifications_held": [],
+    "certifications_in_progress": ["ISO 27001:2022 (target: Q4 2025)"],
+    "key_regulatory_obligations": [
+      "Privacy Act 1988 (Cth) — APP 1–13",
+      "Notifiable Data Breaches (NDB) Scheme",
+      "Tax Administration Act 1953 — TFN handling obligations",
+      "Fair Work Act 2009 — employee record obligations",
+      "Superannuation Industry (Supervision) Act 1993"
+    ]
+  },
+
+  "questionnaire_responses": {
+    "Q01": "medium",
+    "Q02": "saas_tech",
+    "Q03": "yes_sensitive",
+    "Q04": ["public_cloud", "saas_apps"],
+    "Q05": "hybrid_work",
+    "Q06": "yes_customer",
+    "Q07": "yes_critical",
+    "Q08": ["ir_plan", "vuln_scan"],
+    "Q09": ["mfa", "access_review"],
+    "Q10": ["dr_plan", "privacy_policy"]
+  },
+
+  "company_description_freetext": "NovaBridge is an 85-person SaaS company based in Melbourne. We process payroll and HR data including TFNs, bank account details, salary information, and performance reviews for our clients' employees. All services run on AWS in Sydney (ap-southeast-2). Our engineering team of 28 developers uses GitHub for source control, and we deploy via a CI/CD pipeline using GitHub Actions. We have a hybrid work policy — roughly 60% of staff work from home 3 days per week. We use Microsoft 365 for email and collaboration, Slack for internal communications, and Salesforce for CRM. Our payroll engine processes approximately AUD 2.1 billion in salary payments annually on behalf of clients.",
+
+  "existing_security_documentation": [
+    {
+      "document": "Information Security Policy",
+      "status": "exists",
+      "last_reviewed": "2023-11",
+      "notes": "Approved by CEO. Due for review. Does not reference ISO 27001:2022 updated controls."
+    },
+    {
+      "document": "Privacy Policy (external)",
+      "status": "exists",
+      "last_reviewed": "2024-03",
+      "notes": "Public-facing privacy policy on website. References Privacy Act and APPs."
+    },
+    {
+      "document": "Internal Privacy Procedure",
+      "status": "partial",
+      "last_reviewed": "2023-06",
+      "notes": "Exists but does not cover all APPs. No PII data flow mapping completed."
+    },
+    {
+      "document": "Incident Response Plan",
+      "status": "exists",
+      "last_reviewed": "2024-01",
+      "notes": "Documented but never tested via tabletop exercise. Does not include NDB notification workflow."
+    },
+    {
+      "document": "Disaster Recovery Plan",
+      "status": "partial",
+      "last_reviewed": "2023-09",
+      "notes": "AWS backup configured but RTO/RPO targets not formally documented. Last restore test was 14 months ago."
+    },
+    {
+      "document": "Acceptable Use Policy",
+      "status": "exists",
+      "last_reviewed": "2022-08",
+      "notes": "Outdated — does not cover remote working, BYOD, or AI tool usage."
+    },
+    {
+      "document": "Secure Coding Guidelines",
+      "status": "missing",
+      "notes": "No formal secure coding guidelines. Developers rely on individual judgment."
+    },
+    {
+      "document": "Supplier / Vendor Management Policy",
+      "status": "missing",
+      "notes": "No formal vendor risk management process. Security clauses inconsistently applied in contracts."
+    },
+    {
+      "document": "Access Control Policy",
+      "status": "partial",
+      "last_reviewed": "2023-05",
+      "notes": "Exists but does not cover privileged access or access review frequency."
+    },
+    {
+      "document": "Business Continuity Plan",
+      "status": "missing",
+      "notes": "No formal BCP. Continuity assumed from DR plan but not documented."
+    }
+  ],
+
+  "technical_environment": {
+    "cloud": {
+      "provider": "AWS",
+      "region": "ap-southeast-2 (Sydney)",
+      "services_used": ["ECS (Fargate)", "RDS PostgreSQL", "S3", "CloudFront", "WAF", "IAM", "CloudTrail", "GuardDuty (recently enabled, not tuned)"],
+      "iac": "Terraform (partial — some resources manually provisioned)",
+      "cloud_security_posture": "AWS Security Hub enabled but no remediation SLAs defined"
+    },
+    "identity_access": {
+      "mfa": "Enforced for AWS Console and Microsoft 365. NOT enforced for the NovaBridge SaaS application itself.",
+      "sso": "Microsoft 365 SSO for internal tools only",
+      "pam": "No PAM tool. Shared admin credentials used for some legacy systems.",
+      "access_reviews": "Conducted annually — last review was 8 months ago"
+    },
+    "endpoint": {
+      "mdm": "Microsoft Intune deployed for company-issued laptops only",
+      "byod": "Some employees use personal MacBooks — no MDM or encryption enforcement",
+      "edr": "Microsoft Defender for Endpoint on Windows devices. Mac endpoints have no EDR.",
+      "encryption": "BitLocker on Windows. FileVault enabled manually on some Macs — not enforced."
+    },
+    "monitoring_logging": {
+      "siem": "No SIEM. CloudTrail logs stored in S3 but not centralised or analysed.",
+      "application_logs": "Application logs sent to CloudWatch. No alerting rules configured.",
+      "guardduty": "Recently enabled — no alert triage process defined.",
+      "log_retention": "90 days for most logs. No documented retention policy aligned to regulatory requirements."
+    },
+    "network": {
+      "segmentation": "VPC with public and private subnets. No further micro-segmentation.",
+      "waf": "AWS WAF in front of CloudFront — basic managed rules only, not customised.",
+      "vpn": "No VPN. Remote staff access internal tools via internet-exposed endpoints.",
+      "dns_filtering": "No DNS filtering or web proxy"
+    },
+    "vulnerability_management": {
+      "scanning": "Monthly AWS Inspector scans. No scanning of web application layer.",
+      "patching": "OS patching automated via AWS Systems Manager. Application dependency patching ad hoc — no defined SLA.",
+      "pen_testing": "One penetration test conducted in 2022. No pen test since."
+    },
+    "development": {
+      "source_control": "GitHub (private repos). Branch protection enabled on main branch only.",
+      "ci_cd": "GitHub Actions. No SAST or DAST in pipeline.",
+      "code_review": "PR reviews required — no security-focused review checklist.",
+      "dependency_management": "Dependabot enabled — alerts often ignored for 30+ days.",
+      "environments": "Separate dev, staging, and prod environments. Production data used in staging for debugging — no data masking."
+    },
+    "data_protection": {
+      "encryption_at_rest": "RDS encrypted. S3 buckets encrypted with SSE-S3. Some legacy S3 buckets encryption status unknown.",
+      "encryption_in_transit": "TLS 1.2 enforced on public endpoints. Internal service-to-service traffic not consistently encrypted.",
+      "dlp": "No DLP solution. Sensitive data can be downloaded and emailed without restriction.",
+      "data_masking": "No data masking in non-production environments. TFNs and bank details visible in staging."
+    }
+  },
+
+  "known_issues": [
+    {
+      "issue_id": "KI-001",
+      "description": "MFA not enforced on the customer-facing SaaS application login",
+      "affected_controls": ["8.5", "5.17"],
+      "severity": "High",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-002",
+      "description": "Production data (including TFNs and bank details) used in staging environment without masking",
+      "affected_controls": ["8.11", "8.31", "8.33", "5.34"],
+      "severity": "Critical",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-003",
+      "description": "Shared admin credentials in use for legacy billing system",
+      "affected_controls": ["8.2", "5.17", "5.3"],
+      "severity": "High",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-004",
+      "description": "Penetration test not conducted since 2022 — significant platform changes since then",
+      "affected_controls": ["8.8", "8.29"],
+      "severity": "High",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-005",
+      "description": "No SIEM — CloudTrail logs stored but not monitored or alerted on",
+      "affected_controls": ["8.15", "8.16", "5.25"],
+      "severity": "High",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-006",
+      "description": "Incident Response Plan never tested; no NDB notification workflow documented",
+      "affected_controls": ["5.24", "5.26", "5.5"],
+      "severity": "Medium",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-007",
+      "description": "No formal vendor risk management — third-party suppliers lack security assessments",
+      "affected_controls": ["5.19", "5.20"],
+      "severity": "Medium",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-008",
+      "description": "Mac endpoints lack EDR and full-disk encryption enforcement",
+      "affected_controls": ["8.1", "7.9"],
+      "severity": "Medium",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-009",
+      "description": "No SAST or DAST in CI/CD pipeline; Dependabot alerts frequently unaddressed",
+      "affected_controls": ["8.28", "8.29", "8.8"],
+      "severity": "High",
+      "status": "Open"
+    },
+    {
+      "issue_id": "KI-010",
+      "description": "No DLP solution — sensitive payroll data can be exfiltrated via email or download",
+      "affected_controls": ["8.12", "5.34"],
+      "severity": "High",
+      "status": "Open"
+    }
+  ],
+
+  "assessment_context": {
+    "assessment_date": "2025-01-15",
+    "assessor": "Demo — GRC Assessment Tool",
+    "assessment_type": "Gap Analysis (ISO 27001:2022 Annex A)",
+    "scope": "NovaBridge SaaS platform and supporting infrastructure, excluding physical office security",
+    "out_of_scope": ["Physical office security (7.1–7.14) — covered by separate facilities assessment", "Client-side security controls"],
+    "assessment_trigger": "Preparation for ISO 27001:2022 certification audit (target Q4 2025)"
+  }
+}

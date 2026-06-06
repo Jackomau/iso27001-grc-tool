@@ -1,0 +1,355 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "purpose": "Structured company background questionnaire to trigger ISO 27001:2022 Annex A rule-based control mapping",
+    "instructions": "Each question maps to one or more Annex A controls. Answers drive applicability and risk weighting in gap analysis.",
+    "total_questions": 10
+  },
+
+  "questions": [
+
+    {
+      "question_id": "Q01",
+      "category": "Organisation Profile",
+      "question": "What is the approximate size of your organisation?",
+      "type": "single_select",
+      "options": [
+        { "value": "micro",  "label": "1–9 employees (Micro)" },
+        { "value": "small",  "label": "10–49 employees (Small)" },
+        { "value": "medium", "label": "50–249 employees (Medium)" },
+        { "value": "large",  "label": "250+ employees (Large / Enterprise)" }
+      ],
+      "mapping_logic": {
+        "micro":  { "elevate_risk": [], "increase_applicability": [], "notes": "Smaller organisations may have simplified control requirements but still face full legal obligations." },
+        "small":  { "elevate_risk": ["5.2","5.3","6.1"], "increase_applicability": ["5.2","6.3"], "notes": "Role segregation and formal responsibilities become important at this size." },
+        "medium": { "elevate_risk": ["5.2","5.3","5.19","6.1"], "increase_applicability": ["5.2","5.3","5.18","5.19","6.3","8.2"], "notes": "Formal RBAC, supplier management, and privileged access controls expected." },
+        "large":  { "elevate_risk": ["5.2","5.3","5.18","5.19","5.35","8.2","8.16"], "increase_applicability": ["5.2","5.3","5.18","5.19","5.35","5.36","6.1","6.3","8.2","8.16"], "notes": "Full control suite expected; independent audit, SOC, and formal governance required." }
+      },
+      "rationale": "Organisation size influences complexity of governance, segregation of duties, and expected maturity of controls."
+    },
+
+    {
+      "question_id": "Q02",
+      "category": "Industry & Regulatory Context",
+      "question": "Which industry sector best describes your organisation?",
+      "type": "single_select",
+      "options": [
+        { "value": "government",    "label": "Government (Federal / State / Local)" },
+        { "value": "finance",       "label": "Financial Services (Banking, Insurance, Super)" },
+        { "value": "healthcare",    "label": "Healthcare / Aged Care" },
+        { "value": "critical_infra","label": "Critical Infrastructure (Energy, Water, Transport, Telco)" },
+        { "value": "saas_tech",     "label": "Technology / SaaS / Software" },
+        { "value": "education",     "label": "Education" },
+        { "value": "retail",        "label": "Retail / E-commerce" },
+        { "value": "other",         "label": "Other / General Business" }
+      ],
+      "mapping_logic": {
+        "government": {
+          "mandatory_controls": ["5.1","5.2","5.5","5.31","5.35","5.36","8.5","8.15"],
+          "framework_notes": "Essential Eight compliance expected. ISM and PSPF may apply. ACSC reporting obligations.",
+          "regulatory_refs": ["ISM","PSPF","Essential Eight","Privacy Act 1988"]
+        },
+        "finance": {
+          "mandatory_controls": ["5.1","5.2","5.31","5.34","5.35","8.2","8.5","8.12","8.15","8.16"],
+          "framework_notes": "APRA CPS 234 obligations. Strong access control, monitoring, and incident response expected.",
+          "regulatory_refs": ["APRA CPS 234","Privacy Act 1988","AML/CTF Act","ASIC"]
+        },
+        "healthcare": {
+          "mandatory_controls": ["5.12","5.13","5.34","8.3","8.11","8.12","8.15"],
+          "framework_notes": "My Health Records Act and Privacy Act apply. PII and health data protections critical.",
+          "regulatory_refs": ["My Health Records Act","Privacy Act 1988","ADHA guidelines"]
+        },
+        "critical_infra": {
+          "mandatory_controls": ["5.5","5.7","5.29","5.30","8.16","8.20","8.22"],
+          "framework_notes": "Security of Critical Infrastructure Act 2018 obligations. Resilience and threat intel critical.",
+          "regulatory_refs": ["SOCI Act 2018","ISM","Essential Eight"]
+        },
+        "saas_tech": {
+          "mandatory_controls": ["5.19","5.20","5.23","8.4","8.25","8.26","8.28","8.29","8.31"],
+          "framework_notes": "Software supply chain, secure SDLC, and customer data protection are primary risk areas.",
+          "regulatory_refs": ["Privacy Act 1988","ISO 27001","SOC 2"]
+        },
+        "education": {
+          "mandatory_controls": ["5.34","6.3","8.3","8.7"],
+          "framework_notes": "Student data protection and acceptable use policies are key. Phishing awareness critical.",
+          "regulatory_refs": ["Privacy Act 1988","State Education Privacy Laws"]
+        },
+        "retail": {
+          "mandatory_controls": ["5.34","8.5","8.12","8.24"],
+          "framework_notes": "Payment card data protection. PCI DSS may apply alongside Privacy Act.",
+          "regulatory_refs": ["PCI DSS","Privacy Act 1988"]
+        },
+        "other": {
+          "mandatory_controls": ["5.1","5.31","5.34","8.5"],
+          "framework_notes": "Privacy Act and basic security hygiene apply to all Australian organisations.",
+          "regulatory_refs": ["Privacy Act 1988"]
+        }
+      },
+      "rationale": "Industry sector determines applicable regulatory frameworks and drives control criticality weighting."
+    },
+
+    {
+      "question_id": "Q03",
+      "category": "Data & Privacy",
+      "question": "Does your organisation collect, store, or process personal information (PII) about individuals?",
+      "type": "single_select",
+      "options": [
+        { "value": "yes_sensitive", "label": "Yes — including sensitive categories (health, financial, biometric, children's data)" },
+        { "value": "yes_standard",  "label": "Yes — standard personal information (names, emails, addresses)" },
+        { "value": "no",            "label": "No personal information collected or stored" }
+      ],
+      "mapping_logic": {
+        "yes_sensitive": {
+          "elevate_to_critical": ["5.34","8.11","8.12"],
+          "elevate_to_high":     ["5.12","5.13","5.14","8.3","8.10","8.15"],
+          "increase_applicability": ["5.34","8.11","8.12","8.3","8.10"],
+          "notes": "Australian Privacy Act APP 1–13 fully applicable. NDB Scheme mandatory. PIAs required for new systems."
+        },
+        "yes_standard": {
+          "elevate_to_high":     ["5.34","8.12"],
+          "elevate_to_medium":   ["5.12","5.13","8.3","8.10"],
+          "increase_applicability": ["5.34","8.12","8.3"],
+          "notes": "Privacy Act APP 1–13 applicable. NDB Scheme applies. Basic data minimisation and access controls expected."
+        },
+        "no": {
+          "elevate_to_critical": [],
+          "elevate_to_high":     [],
+          "notes": "Privacy controls have lower applicability. Focus on business data confidentiality and integrity."
+        }
+      },
+      "rationale": "PII processing triggers Privacy Act APP obligations, NDB notification requirements, and data protection controls."
+    },
+
+    {
+      "question_id": "Q04",
+      "category": "Cloud & Infrastructure",
+      "question": "How is your IT infrastructure primarily hosted?",
+      "type": "multi_select",
+      "options": [
+        { "value": "on_premise",    "label": "On-premises (own data centre or server room)" },
+        { "value": "public_cloud",  "label": "Public cloud (AWS, Azure, GCP)" },
+        { "value": "saas_apps",     "label": "SaaS applications (Microsoft 365, Salesforce, Google Workspace, etc.)" },
+        { "value": "hybrid",        "label": "Hybrid (mix of on-premise and cloud)" },
+        { "value": "colocation",    "label": "Colocation / managed hosting" }
+      ],
+      "mapping_logic": {
+        "on_premise": {
+          "increase_applicability": ["7.1","7.2","7.3","7.4","7.5","7.8","7.11","7.12","7.13","7.14","8.13","8.14"],
+          "notes": "Physical security controls and hardware maintenance fully applicable."
+        },
+        "public_cloud": {
+          "increase_applicability": ["5.23","8.9","8.20","8.22","8.24"],
+          "elevate_risk": ["5.23","8.9"],
+          "notes": "Cloud security policy, shared responsibility model documentation, and CSP configuration management critical. Physical controls may be partially N/A."
+        },
+        "saas_apps": {
+          "increase_applicability": ["5.19","5.20","5.22","5.23","8.5"],
+          "elevate_risk": ["5.19","5.23"],
+          "notes": "Supplier security management and cloud service controls are highly relevant. Identity and access management across SaaS is critical."
+        },
+        "hybrid": {
+          "increase_applicability": ["5.23","7.1","8.9","8.20","8.22"],
+          "elevate_risk": ["5.23","8.9","8.22"],
+          "notes": "Both physical and cloud controls apply. Network segmentation between on-prem and cloud is a key risk area."
+        },
+        "colocation": {
+          "increase_applicability": ["5.19","5.20","7.1","7.2"],
+          "notes": "Physical security is managed by third party. Supplier security controls and contractual obligations are primary focus."
+        }
+      },
+      "rationale": "Infrastructure hosting model determines applicability of physical controls (7.x) versus cloud controls (5.23, 8.9)."
+    },
+
+    {
+      "question_id": "Q05",
+      "category": "Workforce & Access",
+      "question": "Does your organisation have remote workers or employees using personal devices (BYOD)?",
+      "type": "single_select",
+      "options": [
+        { "value": "fully_remote",   "label": "Yes — fully or mostly remote workforce" },
+        { "value": "hybrid_work",    "label": "Yes — hybrid (mix of office and remote)" },
+        { "value": "office_only",    "label": "No — all staff work on-site only" },
+        { "value": "byod",           "label": "Yes — BYOD (personal devices used for work)" }
+      ],
+      "mapping_logic": {
+        "fully_remote": {
+          "increase_applicability": ["6.7","7.9","8.1","8.5","8.20"],
+          "elevate_risk": ["6.7","8.1","8.5"],
+          "notes": "Remote working policy, VPN/ZTNA, MDM, and MFA are critical. Physical security of home offices needs consideration."
+        },
+        "hybrid_work": {
+          "increase_applicability": ["6.7","7.9","8.1","8.5"],
+          "elevate_risk": ["6.7","8.1"],
+          "notes": "Hybrid work requires consistent security controls across office and remote environments."
+        },
+        "office_only": {
+          "notes": "Remote working controls have lower applicability. Physical security controls more relevant.",
+          "reduce_applicability": ["6.7"]
+        },
+        "byod": {
+          "increase_applicability": ["6.7","7.9","8.1","5.10"],
+          "elevate_risk": ["8.1","7.9","5.10"],
+          "notes": "BYOD introduces significant endpoint and data leakage risks. MDM, containerisation, and AUP critical."
+        }
+      },
+      "rationale": "Remote work and BYOD significantly expand the attack surface and affect endpoint and access controls."
+    },
+
+    {
+      "question_id": "Q06",
+      "category": "Software Development",
+      "question": "Does your organisation develop software or applications (internally or for customers)?",
+      "type": "single_select",
+      "options": [
+        { "value": "yes_customer",  "label": "Yes — we develop software/applications for customers" },
+        { "value": "yes_internal",  "label": "Yes — internal tools and systems only" },
+        { "value": "no",            "label": "No — we do not develop software" }
+      ],
+      "mapping_logic": {
+        "yes_customer": {
+          "increase_applicability": ["8.4","8.25","8.26","8.27","8.28","8.29","8.30","8.31","8.32","8.33","8.34"],
+          "elevate_risk": ["8.25","8.28","8.29"],
+          "notes": "Full secure SDLC controls apply. Customer-facing software requires OWASP ASVS alignment, SAST/DAST, and penetration testing."
+        },
+        "yes_internal": {
+          "increase_applicability": ["8.25","8.28","8.31","8.32"],
+          "elevate_risk": ["8.25","8.28"],
+          "notes": "Secure development practices required even for internal tools, especially if they process sensitive data."
+        },
+        "no": {
+          "reduce_applicability": ["8.4","8.25","8.26","8.27","8.28","8.29","8.30","8.31","8.33","8.34"],
+          "notes": "Software development controls largely not applicable. Focus on procurement security for third-party software."
+        }
+      },
+      "rationale": "Software development activities trigger the full 8.25–8.34 secure development lifecycle control set."
+    },
+
+    {
+      "question_id": "Q07",
+      "category": "Third Parties & Supply Chain",
+      "question": "Does your organisation share data with or rely on third-party suppliers or partners?",
+      "type": "single_select",
+      "options": [
+        { "value": "yes_critical",   "label": "Yes — third parties have access to critical systems or sensitive data" },
+        { "value": "yes_standard",   "label": "Yes — standard business suppliers (e.g. payroll, HR, IT support)" },
+        { "value": "no",             "label": "No significant third-party relationships" }
+      ],
+      "mapping_logic": {
+        "yes_critical": {
+          "increase_applicability": ["5.19","5.20","5.21","5.22","5.23"],
+          "elevate_risk": ["5.19","5.20","5.21"],
+          "notes": "Third-party risk management program required. Contractual security obligations, right to audit, and ongoing monitoring critical."
+        },
+        "yes_standard": {
+          "increase_applicability": ["5.19","5.20"],
+          "elevate_risk": ["5.19"],
+          "notes": "Baseline supplier security assessments and contractual clauses required."
+        },
+        "no": {
+          "notes": "Supplier management controls have reduced applicability.",
+          "reduce_applicability": ["5.21","5.22"]
+        }
+      },
+      "rationale": "Third-party relationships are a leading source of data breaches and trigger controls 5.19–5.23."
+    },
+
+    {
+      "question_id": "Q08",
+      "category": "Security Operations",
+      "question": "Does your organisation have formal security monitoring or incident response capabilities?",
+      "type": "multi_select",
+      "options": [
+        { "value": "siem",         "label": "SIEM / centralised log management" },
+        { "value": "soc",          "label": "SOC (internal or outsourced)" },
+        { "value": "ir_plan",      "label": "Documented incident response plan" },
+        { "value": "edr",          "label": "EDR / endpoint detection and response" },
+        { "value": "vuln_scan",    "label": "Regular vulnerability scanning" },
+        { "value": "none",         "label": "None of the above" }
+      ],
+      "mapping_logic": {
+        "siem":      { "partially_covers": ["8.15","8.16","8.17"], "notes": "SIEM addresses logging and monitoring controls." },
+        "soc":       { "partially_covers": ["8.16","5.25","5.26"], "notes": "SOC addresses monitoring and incident response controls." },
+        "ir_plan":   { "partially_covers": ["5.24","5.25","5.26","5.27"], "notes": "Documented IRP addresses incident management planning controls." },
+        "edr":       { "partially_covers": ["8.1","8.7","8.16"],  "notes": "EDR addresses endpoint protection and monitoring controls." },
+        "vuln_scan": { "partially_covers": ["8.8"],               "notes": "Regular scanning partially addresses vulnerability management." },
+        "none":      { "elevate_risk": ["8.15","8.16","5.24","5.26","8.7","8.8"], "notes": "Significant gaps in detection and response capability." }
+      },
+      "rationale": "Existing security operations capabilities directly map to monitoring, logging, and incident response controls."
+    },
+
+    {
+      "question_id": "Q09",
+      "category": "Access & Identity",
+      "question": "Which of the following access and identity controls does your organisation currently have in place?",
+      "type": "multi_select",
+      "options": [
+        { "value": "mfa",           "label": "Multi-factor authentication (MFA) enforced" },
+        { "value": "pam",           "label": "Privileged access management (PAM) tool" },
+        { "value": "access_review", "label": "Periodic access reviews conducted" },
+        { "value": "sso",           "label": "Single sign-on (SSO) implemented" },
+        { "value": "password_mgr",  "label": "Enterprise password manager deployed" },
+        { "value": "none",          "label": "None of the above" }
+      ],
+      "mapping_logic": {
+        "mfa":           { "partially_covers": ["8.5","5.17"], "notes": "MFA partially covers secure authentication controls." },
+        "pam":           { "partially_covers": ["8.2","5.18"], "notes": "PAM partially covers privileged access rights controls." },
+        "access_review": { "partially_covers": ["5.18","5.15"], "notes": "Access reviews partially cover access rights management." },
+        "sso":           { "partially_covers": ["8.5","5.16"], "notes": "SSO partially covers identity management and authentication." },
+        "password_mgr":  { "partially_covers": ["5.17"],       "notes": "Password manager partially covers authentication information management." },
+        "none":          { "elevate_risk": ["8.5","8.2","5.17","5.18","5.15"], "notes": "Critical access control gaps; high risk of account compromise and privilege abuse." }
+      },
+      "rationale": "Existing identity and access controls map directly to the 5.15–5.18 and 8.2–8.5 control cluster."
+    },
+
+    {
+      "question_id": "Q10",
+      "category": "Business Continuity & Compliance",
+      "question": "Which of the following does your organisation currently have documented and tested?",
+      "type": "multi_select",
+      "options": [
+        { "value": "bcp",           "label": "Business Continuity Plan (BCP)" },
+        { "value": "dr_plan",       "label": "Disaster Recovery Plan (DRP) with tested backups" },
+        { "value": "privacy_policy","label": "Privacy policy and PII data inventory" },
+        { "value": "risk_register", "label": "Information security risk register" },
+        { "value": "is_policy",     "label": "Formally approved Information Security Policy" },
+        { "value": "none",          "label": "None of the above" }
+      ],
+      "mapping_logic": {
+        "bcp":           { "partially_covers": ["5.29","5.30"], "notes": "BCP partially covers information security during disruption controls." },
+        "dr_plan":       { "partially_covers": ["5.30","8.13","8.14"], "notes": "Tested DRP with backups partially covers ICT continuity and backup controls." },
+        "privacy_policy":{ "partially_covers": ["5.34","5.12"], "notes": "Privacy policy and PII inventory partially cover privacy and classification controls." },
+        "risk_register": { "partially_covers": ["5.1","5.36"],  "notes": "Risk register supports the overall ISMS risk management approach." },
+        "is_policy":     { "partially_covers": ["5.1","5.4"],   "notes": "Approved IS policy partially covers the foundational governance controls." },
+        "none":          { "elevate_risk": ["5.1","5.29","5.30","5.34","8.13"], "notes": "Fundamental governance and resilience controls are missing; critical gap." }
+      },
+      "rationale": "Existing governance documents and tested plans directly reduce risk for foundational and resilience controls."
+    }
+
+  ],
+
+  "scoring_rules": {
+    "description": "These rules define how question answers modify the default control assessment",
+    "default_status": "Missing",
+    "status_hierarchy": ["Implemented", "Partially Implemented", "Missing", "Not Applicable"],
+    "control_upgrade_logic": {
+      "partially_covers": "If a question answer partially covers a control, upgrade default status from Missing to Partially Implemented",
+      "increase_applicability": "Ensure the control is marked as applicable (not N/A) even if no evidence found",
+      "reduce_applicability": "Flag the control as a candidate for Not Applicable — requires analyst confirmation",
+      "elevate_risk": "Increase risk level of control by one tier (Low→Medium, Medium→High, High→Critical)"
+    },
+    "risk_default_weights": {
+      "Organizational": "Medium",
+      "People": "Medium",
+      "Physical": "Low",
+      "Technological": "High"
+    },
+    "risk_elevation_triggers": {
+      "pii_sensitive_data": ["5.34","8.11","8.12","5.12","8.3"],
+      "cloud_deployment":   ["5.23","8.9","8.22"],
+      "no_mfa":             ["8.5","5.17"],
+      "no_monitoring":      ["8.15","8.16","5.24"],
+      "large_org":          ["5.3","5.18","5.35"],
+      "software_dev":       ["8.25","8.28","8.29"]
+    }
+  }
+}

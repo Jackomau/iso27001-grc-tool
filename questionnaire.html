@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 27001 Company Assessment Questionnaire</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0a0c10;
+  --surface:  #111318;
+  --surface2: #181c24;
+  --border:   #232830;
+  --border2:  #2e3540;
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --accent:   #3b82f6;
+  --accent2:  #60a5fa;
+  --green:    #10b981;
+  --yellow:   #f59e0b;
+  --red:      #ef4444;
+  --mono:     'IBM Plex Mono', monospace;
+  --sans:     'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 0 0 60px;
+}
+
+/* ── HEADER ─────────────────────────────────── */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-mark {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(59,130,246,.12);
+  border: 1px solid rgba(59,130,246,.25);
+  border-radius: 5px;
+  padding: 3px 8px;
+  letter-spacing: .08em;
+}
+.header-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.header-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.progress-wrap {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.progress-bar-outer {
+  width: 120px;
+  height: 4px;
+  background: var(--border2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+
+/* ── CONTAINER ──────────────────────────────── */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* ── INTRO ──────────────────────────────────── */
+.intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+}
+.intro h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.intro p { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.intro-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(59,130,246,.12);
+  color: var(--accent2);
+  border: 1px solid rgba(59,130,246,.2);
+}
+
+/* ── QUESTION CARD ──────────────────────────── */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  transition: border-color .2s;
+}
+.q-card.answered { border-color: rgba(59,130,246,.35); }
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.q-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(59,130,246,.1);
+  border-radius: 5px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: .05em;
+}
+.q-meta { flex: 1; }
+.q-category {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+.q-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+.q-type-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ── OPTIONS ────────────────────────────────── */
+.options-grid { display: flex; flex-direction: column; gap: 8px; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.option:hover { border-color: var(--border2); background: #1e2530; }
+.option.selected {
+  border-color: var(--accent);
+  background: rgba(59,130,246,.1);
+}
+.option.selected .opt-indicator {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.option.selected .opt-indicator::after { opacity: 1; }
+
+.opt-indicator {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border2);
+  flex-shrink: 0;
+  background: transparent;
+  position: relative;
+  transition: all .15s;
+}
+.opt-indicator::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: opacity .15s;
+}
+/* multi-select: square indicator */
+.multi .opt-indicator { border-radius: 4px; }
+.multi .opt-indicator::after {
+  content: '✓';
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bg);
+  border-radius: 2px;
+}
+
+.opt-label { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+/* ── RATIONALE ──────────────────────────────── */
+.rationale {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: rgba(100,116,139,.07);
+  border-left: 2px solid var(--border2);
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.rationale strong { color: var(--accent2); }
+
+/* ── RESULTS ────────────────────────────────── */
+#results-section { display: none; }
+.results-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 18px;
+}
+.results-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.results-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+.answer-summary { display: flex; flex-direction: column; gap: 10px; }
+.answer-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface2);
+  border-radius: 8px;
+}
+.ar-qid {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  width: 30px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.ar-q { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.ar-a { font-size: 13px; color: var(--text); font-weight: 500; }
+
+.triggered-controls { margin-top: 20px; }
+.triggered-controls h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+.ctrl-chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin: 3px;
+  border: 1px solid;
+}
+.ctrl-mandatory  { color: var(--red);    border-color: rgba(239,68,68,.3);    background: rgba(239,68,68,.08); }
+.ctrl-elevated   { color: var(--yellow); border-color: rgba(245,158,11,.3);   background: rgba(245,158,11,.08); }
+.ctrl-applicable { color: var(--accent2);border-color: rgba(96,165,250,.3);   background: rgba(96,165,250,.08); }
+
+.results-legend {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 12px; font-size: 11px;
+}
+.results-legend span { display: flex; align-items: center; gap: 5px; }
+
+/* ── BUTTONS ────────────────────────────────── */
+.btn-row {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-top: 28px;
+}
+.btn {
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  border: none;
+  outline: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: #2563eb; }
+.btn-primary:disabled {
+  background: var(--surface2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent2); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+
+/* ── COMPLETION CHECK ───────────────────────── */
+.completion-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.completion-icon { font-size: 20px; }
+.completion-text { font-size: 13px; color: var(--muted); flex: 1; }
+.completion-text strong { color: var(--text); }
+
+/* ── EXPORT JSON ────────────────────────────── */
+.json-preview {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  max-height: 260px;
+  overflow-y: auto;
+  display: none;
+}
+
+/* ── SCROLL ─────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+@media (max-width: 600px) {
+  .header { padding: 14px 18px; }
+  .container { padding: 20px 14px; }
+  .q-card { padding: 18px 16px; }
+  .progress-bar-outer { width: 70px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div>
+    <div class="header-mark">GRC TOOL</div>
+  </div>
+  <div>
+    <div class="header-title">Company Background Assessment</div>
+    <div class="header-sub">ISO 27001:2022 Annex A — Control Mapping Questionnaire</div>
+  </div>
+  <div class="progress-wrap">
+    <span class="progress-text" id="progress-text">0 / 10</span>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <h1>Organisation Profile</h1>
+    <p>Answer 10 questions to map your company's context to ISO 27001:2022 Annex A controls. Your responses determine which of the 93 controls are applicable, their risk weighting, and what evidence is required.</p>
+    <p>For multi-select questions, choose all options that apply to your organisation.</p>
+    <div class="intro-tags">
+      <span class="tag">ISO 27001:2022</span>
+      <span class="tag">ANNEX A · 93 CONTROLS</span>
+      <span class="tag">PRIVACY ACT (CTH)</span>
+      <span class="tag">ESSENTIAL EIGHT</span>
+      <span class="tag">APRA CPS 234</span>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="questions-container"></div>
+
+  <!-- COMPLETION STATUS -->
+  <div class="completion-bar" id="completion-bar">
+    <div class="completion-icon" id="completion-icon">○</div>
+    <div class="completion-text" id="completion-text"><strong>0 of 10</strong> questions answered — complete all questions to generate your assessment.</div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-submit" onclick="generateResults()" disabled>
+      Generate ISO 27001 Assessment →
+    </button>
+    <button class="btn btn-ghost" onclick="resetForm()">Reset</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-section">
+    <div style="height: 40px"></div>
+    <div class="results-card">
+      <h2>✅ Assessment Profile Generated</h2>
+      <div class="sub">Your responses have been mapped to ISO 27001:2022 Annex A. Review your answers and triggered controls below.</div>
+
+      <div class="answer-summary" id="answer-summary"></div>
+
+      <div class="triggered-controls">
+        <div class="results-legend">
+          <span><span class="ctrl-chip ctrl-mandatory" style="padding:2px 6px">5.1</span> Mandatory for your sector</span>
+          <span><span class="ctrl-chip ctrl-elevated"  style="padding:2px 6px">8.5</span> Elevated risk</span>
+          <span><span class="ctrl-chip ctrl-applicable"style="padding:2px 6px">7.1</span> Increased applicability</span>
+        </div>
+        <h3>Controls Triggered by Your Responses</h3>
+        <div id="triggered-chips"></div>
+      </div>
+    </div>
+
+    <div class="results-card">
+      <h2>📋 Export Responses</h2>
+      <div class="sub">Download your questionnaire responses as JSON to use as input for the full gap analysis tool.</div>
+      <div class="btn-row" style="margin-top: 0">
+        <button class="btn btn-secondary" onclick="toggleJSONPreview()">Preview JSON</button>
+        <button class="btn btn-primary" onclick="exportResponses()">Download JSON</button>
+      </div>
+      <pre class="json-preview" id="json-preview"></pre>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── QUESTIONNAIRE DATA ────────────────────────────────────────────────────
+const QUESTIONS = [{"id":"Q01","cat":"Organisation Profile","q":"What is the approximate size of your organisation?","type":"single_select","opts":[{"v":"micro","l":"1\u20139 employees (Micro)"},{"v":"small","l":"10\u201349 employees (Small)"},{"v":"medium","l":"50\u2013249 employees (Medium)"},{"v":"large","l":"250+ employees (Large / Enterprise)"}],"rationale":"Organisation size influences complexity of governance, segregation of duties, and expected maturity of controls."},{"id":"Q02","cat":"Industry & Regulatory Context","q":"Which industry sector best describes your organisation?","type":"single_select","opts":[{"v":"government","l":"Government (Federal / State / Local)"},{"v":"finance","l":"Financial Services (Banking, Insurance, Super)"},{"v":"healthcare","l":"Healthcare / Aged Care"},{"v":"critical_infra","l":"Critical Infrastructure (Energy, Water, Transport, Telco)"},{"v":"saas_tech","l":"Technology / SaaS / Software"},{"v":"education","l":"Education"},{"v":"retail","l":"Retail / E\u2010commerce"},{"v":"other","l":"Other / General Business"}],"rationale":"Industry sector determines applicable regulatory frameworks and drives control criticality weighting."},{"id":"Q03","cat":"Data & Privacy","q":"Does your organisation collect, store, or process personal information (PII) about individuals?","type":"single_select","opts":[{"v":"yes_sensitive","l":"Yes \u2014 including sensitive categories (health, financial, biometric, children\u2019s data)"},{"v":"yes_standard","l":"Yes \u2014 standard personal information (names, emails, addresses)"},{"v":"no","l":"No personal information collected or stored"}],"rationale":"PII processing triggers Privacy Act APP obligations, NDB notification requirements, and data protection controls."},{"id":"Q04","cat":"Cloud & Infrastructure","q":"How is your IT infrastructure primarily hosted?","type":"multi_select","opts":[{"v":"on_premise","l":"On-premises (own data centre or server room)"},{"v":"public_cloud","l":"Public cloud (AWS, Azure, GCP)"},{"v":"saas_apps","l":"SaaS applications (Microsoft 365, Salesforce, Google Workspace, etc.)"},{"v":"hybrid","l":"Hybrid (mix of on-premise and cloud)"},{"v":"colocation","l":"Colocation / managed hosting"}],"rationale":"Infrastructure hosting model determines applicability of physical controls (7.x) versus cloud controls (5.23, 8.9)."},{"id":"Q05","cat":"Workforce & Access","q":"Does your organisation have remote workers or employees using personal devices (BYOD)?","type":"single_select","opts":[{"v":"fully_remote","l":"Yes \u2014 fully or mostly remote workforce"},{"v":"hybrid_work","l":"Yes \u2014 hybrid (mix of office and remote)"},{"v":"office_only","l":"No \u2014 all staff work on-site only"},{"v":"byod","l":"Yes \u2014 BYOD (personal devices used for work)"}],"rationale":"Remote work and BYOD significantly expand the attack surface and affect endpoint and access controls."},{"id":"Q06","cat":"Software Development","q":"Does your organisation develop software or applications (internally or for customers)?","type":"single_select","opts":[{"v":"yes_customer","l":"Yes \u2014 we develop software\/applications for customers"},{"v":"yes_internal","l":"Yes \u2014 internal tools and systems only"},{"v":"no","l":"No \u2014 we do not develop software"}],"rationale":"Software development activities trigger the full 8.25\u20138.34 secure development lifecycle control set."},{"id":"Q07","cat":"Third Parties & Supply Chain","q":"Does your organisation share data with or rely on third-party suppliers or partners?","type":"single_select","opts":[{"v":"yes_critical","l":"Yes \u2014 third parties have access to critical systems or sensitive data"},{"v":"yes_standard","l":"Yes \u2014 standard business suppliers (e.g. payroll, HR, IT support)"},{"v":"no","l":"No significant third-party relationships"}],"rationale":"Third-party relationships are a leading source of data breaches and trigger controls 5.19\u20135.23."},{"id":"Q08","cat":"Security Operations","q":"Does your organisation have formal security monitoring or incident response capabilities?","type":"multi_select","opts":[{"v":"siem","l":"SIEM \/ centralised log management"},{"v":"soc","l":"SOC (internal or outsourced)"},{"v":"ir_plan","l":"Documented incident response plan"},{"v":"edr","l":"EDR \/ endpoint detection and response"},{"v":"vuln_scan","l":"Regular vulnerability scanning"},{"v":"none","l":"None of the above"}],"rationale":"Existing security operations capabilities directly map to monitoring, logging, and incident response controls."},{"id":"Q09","cat":"Access & Identity","q":"Which of the following access and identity controls does your organisation currently have in place?","type":"multi_select","opts":[{"v":"mfa","l":"Multi-factor authentication (MFA) enforced"},{"v":"pam","l":"Privileged access management (PAM) tool"},{"v":"access_review","l":"Periodic access reviews conducted"},{"v":"sso","l":"Single sign-on (SSO) implemented"},{"v":"password_mgr","l":"Enterprise password manager deployed"},{"v":"none","l":"None of the above"}],"rationale":"Existing identity and access controls map directly to the 5.15\u20135.18 and 8.2\u20138.5 control cluster."},{"id":"Q10","cat":"Business Continuity & Compliance","q":"Which of the following does your organisation currently have documented and tested?","type":"multi_select","opts":[{"v":"bcp","l":"Business Continuity Plan (BCP)"},{"v":"dr_plan","l":"Disaster Recovery Plan (DRP) with tested backups"},{"v":"privacy_policy","l":"Privacy policy and PII data inventory"},{"v":"risk_register","l":"Information security risk register"},{"v":"is_policy","l":"Formally approved Information Security Policy"},{"v":"none","l":"None of the above"}],"rationale":"Existing governance documents and tested plans directly reduce risk for foundational and resilience controls."}];
+
+// Control mapping rules (derived from company_questionnaire.json)
+const MAPPING = {
+  Q01: {
+    medium: { elevate: ["5.2","5.3","5.19","6.1"], applicable: ["5.2","5.3","5.18","5.19","6.3","8.2"] },
+    large:  { elevate: ["5.2","5.3","5.18","5.19","5.35","8.2","8.16"], applicable: ["5.2","5.3","5.18","5.19","5.35","5.36","6.1","6.3","8.2","8.16"] },
+    small:  { elevate: ["5.2","5.3","6.1"], applicable: ["5.2","6.3"] },
+    micro:  {}
+  },
+  Q02: {
+    government:    { mandatory: ["5.1","5.2","5.5","5.31","5.35","5.36","8.5","8.15"], regs: ["ISM","PSPF","Essential Eight","Privacy Act 1988"] },
+    finance:       { mandatory: ["5.1","5.2","5.31","5.34","5.35","8.2","8.5","8.12","8.15","8.16"], regs: ["APRA CPS 234","Privacy Act 1988","ASIC"] },
+    healthcare:    { mandatory: ["5.12","5.13","5.34","8.3","8.11","8.12","8.15"], regs: ["My Health Records Act","Privacy Act 1988"] },
+    critical_infra:{ mandatory: ["5.5","5.7","5.29","5.30","8.16","8.20","8.22"], regs: ["SOCI Act 2018","ISM","Essential Eight"] },
+    saas_tech:     { mandatory: ["5.19","5.20","5.23","8.4","8.25","8.26","8.28","8.29","8.31"], regs: ["Privacy Act 1988","ISO 27001","SOC 2"] },
+    education:     { mandatory: ["5.34","6.3","8.3","8.7"], regs: ["Privacy Act 1988"] },
+    retail:        { mandatory: ["5.34","8.5","8.12","8.24"], regs: ["PCI DSS","Privacy Act 1988"] },
+    other:         { mandatory: ["5.1","5.31","5.34","8.5"], regs: ["Privacy Act 1988"] }
+  },
+  Q03: {
+    yes_sensitive: { elevate_critical: ["5.34","8.11","8.12"], elevate_high: ["5.12","5.13","5.14","8.3","8.10","8.15"] },
+    yes_standard:  { elevate_high: ["5.34","8.12"], elevate_medium: ["5.12","5.13","8.3","8.10"] },
+    no: {}
+  },
+  Q04: {
+    public_cloud:  { applicable: ["5.23","8.9","8.20","8.22","8.24"], elevate: ["5.23","8.9"] },
+    saas_apps:     { applicable: ["5.19","5.20","5.22","5.23","8.5"],  elevate: ["5.19","5.23"] },
+    on_premise:    { applicable: ["7.1","7.2","7.3","7.4","7.5","7.8","7.11","7.12","7.13","7.14","8.13","8.14"] },
+    hybrid:        { applicable: ["5.23","7.1","8.9","8.20","8.22"],   elevate: ["5.23","8.9","8.22"] },
+    colocation:    { applicable: ["5.19","5.20","7.1","7.2"] }
+  },
+  Q05: {
+    fully_remote: { applicable: ["6.7","7.9","8.1","8.5","8.20"], elevate: ["6.7","8.1","8.5"] },
+    hybrid_work:  { applicable: ["6.7","7.9","8.1","8.5"],        elevate: ["6.7","8.1"] },
+    byod:         { applicable: ["6.7","7.9","8.1","5.10"],        elevate: ["8.1","7.9","5.10"] },
+    office_only:  {}
+  },
+  Q06: {
+    yes_customer: { applicable: ["8.4","8.25","8.26","8.27","8.28","8.29","8.30","8.31","8.32","8.33","8.34"], elevate: ["8.25","8.28","8.29"] },
+    yes_internal: { applicable: ["8.25","8.28","8.31","8.32"], elevate: ["8.25","8.28"] },
+    no: {}
+  },
+  Q07: {
+    yes_critical: { applicable: ["5.19","5.20","5.21","5.22","5.23"], elevate: ["5.19","5.20","5.21"] },
+    yes_standard: { applicable: ["5.19","5.20"],                      elevate: ["5.19"] },
+    no: {}
+  },
+  Q08: {
+    siem:      { partial: ["8.15","8.16","8.17"] },
+    soc:       { partial: ["8.16","5.25","5.26"] },
+    ir_plan:   { partial: ["5.24","5.25","5.26","5.27"] },
+    edr:       { partial: ["8.1","8.7","8.16"] },
+    vuln_scan: { partial: ["8.8"] },
+    none:      { elevate: ["8.15","8.16","5.24","5.26","8.7","8.8"] }
+  },
+  Q09: {
+    mfa:           { partial: ["8.5","5.17"] },
+    pam:           { partial: ["8.2","5.18"] },
+    access_review: { partial: ["5.18","5.15"] },
+    sso:           { partial: ["8.5","5.16"] },
+    password_mgr:  { partial: ["5.17"] },
+    none:          { elevate: ["8.5","8.2","5.17","5.18","5.15"] }
+  },
+  Q10: {
+    bcp:           { partial: ["5.29","5.30"] },
+    dr_plan:       { partial: ["5.30","8.13","8.14"] },
+    privacy_policy:{ partial: ["5.34","5.12"] },
+    risk_register: { partial: ["5.1","5.36"] },
+    is_policy:     { partial: ["5.1","5.4"] },
+    none:          { elevate: ["5.1","5.29","5.30","5.34","8.13"] }
+  }
+};
+
+// ── STATE ────────────────────────────────────────────────────────────────
+const answers = {}; // { Q01: "medium", Q04: ["public_cloud","saas_apps"], ... }
+
+// ── RENDER QUESTIONS ─────────────────────────────────────────────────────
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = QUESTIONS.map(q => {
+    const isMulti = q.type === 'multi_select';
+    return `
+    <div class="q-card" id="card-${q.id}">
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <div class="q-meta">
+          <div class="q-category">${q.cat}</div>
+          <div class="q-text">${q.q}</div>
+        </div>
+        <div class="q-type-badge">${isMulti ? 'Multi-select' : 'Single'}</div>
+      </div>
+      <div class="options-grid${isMulti ? ' multi' : ''}">
+        ${q.opts.map(o => `
+          <div class="option" id="opt-${q.id}-${o.v}" onclick="toggleOption('${q.id}','${o.v}','${q.type}')">
+            <div class="opt-indicator" id="ind-${q.id}-${o.v}"></div>
+            <div class="opt-label">${o.l}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="rationale"><strong>Why this matters:</strong> ${q.rationale}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── TOGGLE OPTION ─────────────────────────────────────────────────────────
+function toggleOption(qid, val, type) {
+  if (type === 'single_select') {
+    // deselect all options for this question
+    const q = QUESTIONS.find(x => x.id === qid);
+    q.opts.forEach(o => {
+      document.getElementById(`opt-${qid}-${o.v}`).classList.remove('selected');
+    });
+    answers[qid] = val;
+    document.getElementById(`opt-${qid}-${val}`).classList.add('selected');
+  } else {
+    // multi-select: if "none" selected, clear others
+    if (!answers[qid]) answers[qid] = [];
+    const arr = answers[qid];
+    const idx = arr.indexOf(val);
+    if (val === 'none') {
+      // selecting none clears everything else
+      const q = QUESTIONS.find(x => x.id === qid);
+      q.opts.forEach(o => document.getElementById(`opt-${qid}-${o.v}`).classList.remove('selected'));
+      answers[qid] = ['none'];
+      document.getElementById(`opt-${qid}-none`).classList.add('selected');
+    } else {
+      // deselect "none" if anything else selected
+      if (arr.includes('none')) {
+        arr.splice(arr.indexOf('none'), 1);
+        document.getElementById(`opt-${qid}-none`).classList.remove('selected');
+      }
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+        document.getElementById(`opt-${qid}-${val}`).classList.remove('selected');
+      } else {
+        arr.push(val);
+        document.getElementById(`opt-${qid}-${val}`).classList.add('selected');
+      }
+      if (arr.length === 0) delete answers[qid];
+    }
+  }
+
+  // Mark card as answered
+  const card = document.getElementById(`card-${qid}`);
+  const isAnswered = answers[qid] && (Array.isArray(answers[qid]) ? answers[qid].length > 0 : true);
+  card.classList.toggle('answered', isAnswered);
+
+  updateProgress();
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────────────────
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  const total = QUESTIONS.length;
+  const pct = Math.round(answered / total * 100);
+
+  document.getElementById('progress-text').textContent = `${answered} / ${total}`;
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = answered < total;
+
+  const icon = document.getElementById('completion-icon');
+  const text = document.getElementById('completion-text');
+  if (answered === total) {
+    icon.textContent = '✓';
+    icon.style.color = 'var(--green)';
+    text.innerHTML = '<strong style="color:var(--green)">All 10 questions answered.</strong> Click "Generate ISO 27001 Assessment" to see your results.';
+  } else {
+    icon.textContent = `${answered < total ? '○' : '✓'}`;
+    icon.style.color = '';
+    text.innerHTML = `<strong>${answered} of 10</strong> questions answered — complete all questions to generate your assessment.`;
+  }
+}
+
+// ── GENERATE RESULTS ──────────────────────────────────────────────────────
+function generateResults() {
+  // Compute triggered controls
+  const mandatory  = new Set();
+  const elevated   = new Set();
+  const applicable = new Set();
+
+  QUESTIONS.forEach(q => {
+    const ans = answers[q.id];
+    const vals = Array.isArray(ans) ? ans : [ans];
+    const map = MAPPING[q.id] || {};
+
+    vals.forEach(v => {
+      const rule = map[v] || {};
+      (rule.mandatory     || []).forEach(c => mandatory.add(c));
+      (rule.elevate       || []).forEach(c => elevated.add(c));
+      (rule.elevate_critical || []).forEach(c => elevated.add(c));
+      (rule.elevate_high  || []).forEach(c => elevated.add(c));
+      (rule.applicable    || []).forEach(c => applicable.add(c));
+      (rule.partial       || []).forEach(c => applicable.add(c));
+    });
+  });
+
+  // Build answer summary
+  const summary = document.getElementById('answer-summary');
+  summary.innerHTML = QUESTIONS.map(q => {
+    const ans = answers[q.id];
+    const vals = Array.isArray(ans) ? ans : [ans];
+    const labels = vals.map(v => q.opts.find(o => o.v === v)?.l || v).join(', ');
+    return `<div class="answer-row">
+      <div class="ar-qid">${q.id}</div>
+      <div><div class="ar-q">${q.q}</div><div class="ar-a">${labels}</div></div>
+    </div>`;
+  }).join('');
+
+  // Triggered chips
+  const chips = document.getElementById('triggered-chips');
+  const allTriggered = new Set([...mandatory, ...elevated, ...applicable]);
+  chips.innerHTML = [...allTriggered].sort((a,b) => {
+    const n = x => parseFloat(x.replace('.',''));
+    return n(a) - n(b);
+  }).map(c => {
+    const cls = mandatory.has(c) ? 'ctrl-mandatory' : elevated.has(c) ? 'ctrl-elevated' : 'ctrl-applicable';
+    return `<span class="ctrl-chip ${cls}">${c}</span>`;
+  }).join('');
+
+  // Show results
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── EXPORT ────────────────────────────────────────────────────────────────
+function buildResponseJSON() {
+  const now = new Date().toISOString();
+  return {
+    metadata: {
+      tool: "ISO 27001:2022 GRC Assessment Tool",
+      questionnaire_version: "1.0",
+      completed_at: now
+    },
+    questionnaire_responses: answers,
+    response_labels: Object.fromEntries(
+      QUESTIONS.map(q => {
+        const ans = answers[q.id];
+        const vals = Array.isArray(ans) ? ans : [ans];
+        return [q.id, vals.map(v => q.opts.find(o => o.v === v)?.l || v)];
+      })
+    )
+  };
+}
+
+function toggleJSONPreview() {
+  const pre = document.getElementById('json-preview');
+  if (pre.style.display === 'block') {
+    pre.style.display = 'none';
+  } else {
+    pre.style.display = 'block';
+    pre.textContent = JSON.stringify(buildResponseJSON(), null, 2);
+  }
+}
+
+function exportResponses() {
+  const data = buildResponseJSON();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'company_assessment_responses.json';
+  a.click();
+}
+
+function resetForm() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  QUESTIONS.forEach(q => {
+    document.getElementById(`card-${q.id}`).classList.remove('answered');
+    q.opts.forEach(o => document.getElementById(`opt-${q.id}-${o.v}`).classList.remove('selected'));
+  });
+  document.getElementById('results-section').style.display = 'none';
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderQuestions();
+updateProgress();
+</script>
+</body>
+</html>
